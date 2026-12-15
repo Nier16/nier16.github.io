@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0a1116">
+<title>Corbeval — Les arts du combat</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 38% -5%,#233332,transparent 58%),#0a1116;color:#f5ecda;font:15px system-ui,sans-serif;min-height:100vh;--gold:#edc989;--muted:#acb9b9;--line:#344344}
+main{width:min(1360px,94%);margin:auto;padding:26px 0 42px}header,.row,.controls,nav,.titles{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid #53605a;padding-bottom:17px}
+.brand{font:600 19px Georgia;letter-spacing:.21em;color:var(--gold);display:flex;align-items:center;gap:14px}
+small,.over,.tag{font:600 11px system-ui;letter-spacing:.17em;text-transform:uppercase;color:var(--muted)}
+.top{margin:24px 0 17px;display:flex;align-items:end;justify-content:space-between;gap:15px;flex-wrap:wrap}
+h1{font:400 clamp(30px,4vw,47px)/1.08 Georgia,serif;margin:6px 0 0}.over{color:var(--gold)}
+button,a{color:inherit;font:inherit;cursor:pointer;text-decoration:none}
+button,nav,a{border-radius:7px;border:1px solid var(--line);background:#101b20;padding:9px 14px;transition:background .16s}
+button:hover,a:hover{background:#283938}button[aria-pressed=true],button.on{color:#141d1c;background:var(--gold);border-color:var(--gold)}
+nav{gap:0;display:inline-flex;padding:3px}nav button{padding:7px 12px;border:0;font-size:14px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#stage{background:#070c0f;border:1px solid #53605a;border-radius:10px;overflow:hidden}
+#stage:fullscreen{display:flex;flex-direction:column;justify-content:center;border:none;border-radius:0}
+#frame{max-width:calc((100dvh - 135px)*3);position:relative;overflow:hidden;aspect-ratio:3/1;max-height:calc(100dvh - 135px);margin:auto;width:100%;background:#070c0f;cursor:pointer}
+#frame video{width:100%;height:100%;object-fit:fill;display:block}
+#frame.one{aspect-ratio:1.5;width:min(100%,calc((100dvh - 135px)*1.5))}#frame.one video{width:200%}#frame.new video{transform:translateX(-50%)}
+.tag{position:absolute;top:12px;left:12px;background:#060b0fdd;color:#e0e9ed;padding:7px 12px;border-radius:4px;pointer-events:none}
+#after{left:calc(50% + 12px);color:var(--gold)}
+#frame:not(.one):after{content:'';position:absolute;inset:0 auto 0 50%;background:#efd7a7aa;width:1px;pointer-events:none}
+.old #after,.new #before{display:none}.new #after{left:12px}
+#stage:fullscreen #frame:not(.one){width:min(100%,calc((100dvh - 135px)*3))}
+#progress{width:100%;margin:0;accent-color:var(--gold);cursor:pointer;height:18px}
+.controls{padding:8px 16px 14px;gap:9px}.controls button{font-size:14px;padding:8px 11px}#toggle{min-width:86px}
+#time{color:#c3ceca;font-variant-numeric:tabular-nums;font-size:13px}.space{flex:1}
+#desc{color:#d6dfda;line-height:1.55;margin:0;font-size:16px}
+.row{margin:17px 0 24px;justify-content:space-between}.row a{font-size:13px;color:var(--gold)}
+#list{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#list button{display:flex;align-items:center;gap:14px;text-align:left;background:#101b20;padding:7px;color:inherit}
+#list button:hover{background:#1b2c2e}#list button[aria-pressed=true]{background:#26312c;color:var(--gold);border-color:var(--gold)}
+#list img{width:26%;max-width:118px;aspect-ratio:1.62;object-fit:cover;border-radius:4px}#list b{display:block;font:normal clamp(17px,1.45vw,22px) Georgia;line-height:1.1;margin-top:3px}#list small{font-size:10px;letter-spacing:.1em}
+footer{color:var(--muted);font-size:13px;margin:21px 0;line-height:1.6}#notice{color:#ffd4aa}
+@media(max-width:850px){#list{grid-template-columns:repeat(2,1fr)}.controls{gap:6px;padding:6px 8px 10px}.controls button{padding:7px 9px}#frame:not(.one){max-height:none}.tag{top:6px;left:6px;padding:4px 6px;font-size:9px}#after{left:calc(50% + 6px)}}
+@media(max-width:600px){main{padding-top:15px}header small{display:none}.top{margin:14px 0}#list{grid-template-columns:1fr;gap:7px}#list img{width:72px}#time{font-size:12px}.space{display:none}#desc{font-size:15px}.row{margin:12px 0 16px}nav{width:100%}nav button{flex:1}.controls{justify-content:center}#frame:not(.one){aspect-ratio:3}.brand{font-size:16px}}
+</style></head>
+<body><main>
+<header><div class="brand"><svg width="26" height="34" viewBox="0 0 30 40" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15 1 29 20 15 39 1 20Z M15 7v26M6 20h18"/><path d="m15 12 5 9-5 7-5-7Z" fill="#edc989"/></svg>CORBEVAL</div><small>Atelier visuel &nbsp; / &nbsp; Nocturne</small></header>
+<div class="top"><div><div class="over" id="meta">Les arts du combat</div><h1 id="name">Météore de braise</h1></div>
+<nav aria-label="Vue"><button data-mode="old">Avant</button><button data-mode="both" aria-pressed="true">Duo</button><button data-mode="new">Après</button></nav></div>
+<section id="stage" aria-label="Vidéos synchronisées">
+<div id="frame"><video id="film" playsinline muted preload="auto" loop></video><span id="before" class="tag">Avant</span><span id="after" class="tag">Après</span></div>
+<input id="progress" type="range" min="0" max="1" value="0" step="1" aria-label="Image">
+<div class="controls"><button id="toggle" class="on">Lecture</button><button id="restart" aria-label="Revenir au début" title="Revenir au début">↺</button><button id="prev" aria-label="Image précédente" title="Image précédente">−1</button><button id="next" aria-label="Image suivante" title="Image suivante">+1</button><span id="time"></span><span class="space"></span>
+<button data-speed=".25">¼×</button><button data-speed=".5">½×</button><button data-speed="1" aria-pressed="true">1×</button><button id="full">Plein écran</button></div></section>
+<div id="notice" role="status"></div><div class="row"><p id="desc"></p><a id="download" download>Télécharger le duo ↓</a></div>
+<div id="list" aria-label="Choisir un effet"></div>
+<footer>Captures Godot · 60 images/s · sans son · cibles de test immobiles. Chaque duo réunit les deux prises dans un seul fichier. Les réglages de lumière et de contour sont communs aux deux versions.<br>Espace pour lire ou arrêter, flèches pour avancer image par image. Sur téléphone, passe en paysage ou bascule entre Avant et Après.</footer>
+</main><script>const clips=[
+['meteore','Météore de braise','Observe le contact avec la dalle, puis la retombée des éclats.'],
+['jugement','Jugement de foudre','Suis la branche principale jusqu’à la cible, puis les arcs secondaires.'],
+['fire_vortex','Tornade de braise','Regarde les braises converger puis remonter dans la colonne de feu.'],
+['forteresse','Forteresse','Compare la transparence du dôme et la lecture du héros au centre.'],
+['tourbillon','Tourbillon de lames','Suis la pointe de chaque taille et la disparition de son sillage.'],
+['water_wave','Vague de marée','Observe la lèvre d’écume et les gouttes qui dépassent la crête.'],
+['givre','Cœur de givre','Suis la progression des fissures et la poussée des cristaux.'],
+['ronces','Rose de minuit','Observe les tiges qui se referment autour des cibles avant la floraison.'],
+['storm_vortex','Typhon voltaïque','Ralentis pour suivre les décharges le long des spirales.']
+]
+const $=id=>document.getElementById(id), v=$('film'), bar=$('progress'), stage=$('stage'), fps=60
+let speed=1, mode='both', current=-1, scrubbing=false, frames=1
+const file=(id,ext)=>'media/'+id+'.'+ext
+function play(){v.play().catch(()=>{$('toggle').textContent='Lecture'})}
+function toggle(){if(v.paused)play();else v.pause()}
+function go(i){
+ if(i===current)return
+ v.pause()
+ current=i
+ frames=1;bar.value=0
+ const [id,title,note]=clips[i]
+ $('name').textContent=title
+ $('meta').textContent='0'+(i+1)+' / 09   ·   '+['Forêt','Forge oubliée','Mines'][Math.floor(i/3)]
+ $('desc').textContent=note
+ $('notice').textContent=''
+ v.poster=file(id,'webp')
+ v.src=file(id,'mp4')
+ $('download').href=v.src
+ $('download').download='Corbeval-'+id+'.mp4'
+ v.playbackRate=speed
+ Array.from($('list').children).forEach((el,k)=>el.setAttribute('aria-pressed',String(i===k)))
+ if(location.hash!=='#pause'&&!matchMedia('(prefers-reduced-motion: reduce)').matches)play()
+}
+function view(m){
+ mode=m
+ $('frame').className=m==='both'?'':'one '+m
+ document.querySelectorAll('[data-mode]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.mode===m)))
+}
+function render(){
+ let idx=Math.min(frames-1,Math.round(v.currentTime*fps))
+ if(!scrubbing)bar.value=idx
+ $('time').textContent=(idx/fps).toFixed(2).replace('.',',')+' s  ·  '+(idx+1)+' / '+frames
+ requestAnimationFrame(render)
+}
+function seek(n){v.pause();v.currentTime=Math.max(0,Math.min(frames-1,n))/fps}
+function step(n){seek(Math.round(v.currentTime*fps)+n)}
+v.onloadedmetadata=()=>{frames=Math.round(v.duration*fps);bar.max=frames-1;v.playbackRate=speed}
+v.onplay=()=>$('toggle').textContent='Pause'
+v.onpause=()=>$('toggle').textContent='Lecture'
+v.onerror=()=>$('notice').textContent='Lecture impossible. Télécharge le duo pour le lire localement.'
+bar.oninput=()=>seek(+bar.value)
+bar.onpointerdown=()=>{scrubbing=true;v.pause()}
+window.addEventListener('pointerup',()=>scrubbing=false)
+window.addEventListener('pointercancel',()=>scrubbing=false)
+$('toggle').onclick=$('frame').onclick=toggle
+$('restart').onclick=()=>{v.currentTime=0;play()}
+$('prev').onclick=()=>step(-1)
+$('next').onclick=()=>step(1)
+$('full').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else if(stage.requestFullscreen)stage.requestFullscreen();else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen()}
+document.querySelectorAll('[data-mode]').forEach(el=>el.onclick=()=>view(el.dataset.mode))
+document.querySelectorAll('[data-speed]').forEach(el=>el.onclick=()=>{
+ speed=Number(el.dataset.speed);v.playbackRate=speed
+ document.querySelectorAll('[data-speed]').forEach(b=>b.setAttribute('aria-pressed',String(el===b)))
+})
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.target===bar)return
+ if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();toggle()}
+ if(e.code==='ArrowRight'||e.code==='ArrowLeft'){e.preventDefault();step(e.code==='ArrowRight'?1:-1)}
+})
+clips.forEach(([id,title],i)=>{
+ const btn=document.createElement('button')
+ btn.innerHTML='<img alt="" src="'+file(id,'jpg')+'"><div><small>0'+(i+1)+' · '+(['Feu','Foudre','Feu & vent','Protection','Acier','Eau','Glace','Nature','Foudre & vent'][i])+'</small><b>'+title+'</b></div>'
+ btn.onclick=()=>{location.hash=id;go(i);if(stage.getBoundingClientRect().top<0)document.querySelector('.top').scrollIntoView({block:'start'})}
+ $('list').append(btn)
+})
+window.addEventListener('hashchange',()=>{let idx=clips.findIndex(c=>c[0]===location.hash.slice(1));if(idx>=0)go(idx)})
+view(innerWidth<600?'new':'both');go(Math.max(0,clips.findIndex(c=>c[0]===location.hash.slice(1))));render()
+</script></body></html>
